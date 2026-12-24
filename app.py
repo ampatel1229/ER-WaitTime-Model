@@ -37,7 +37,7 @@ def select_scenario(hospitals):
     with st.container(key="controls"):
         heading, reset_col = st.columns([2.5, 1], vertical_alignment="center")
         with heading:
-            title("Scenario inputs")
+            title("Scenario Inputs")
         reset_col.button(
             "Reset",
             key="reset",
@@ -53,15 +53,15 @@ def select_scenario(hospitals):
             f"{hospital.hospital_size} hospital  ·  {beds} beds  ·  Trauma level {hospital.trauma_level}"
         )
         left, right = st.columns(2)
-        day = left.date_input("Visit date", date(2025, 6, 15), key=f"visit_date_{revision}")
+        day = left.date_input("Visit Date", date(2025, 6, 15), key=f"visit_date_{revision}")
         arrival = right.time_input(
-            "Arrival time",
+            "Arrival Time",
             time(14, 30),
             key=f"arrival_time_{revision}",
             help="The model uses the hour of arrival.",
         )
         triage = st.segmented_control(
-            "Triage level",
+            "Triage Level",
             [1, 2, 3, 4, 5],
             default=3,
             required=True,
@@ -73,18 +73,18 @@ def select_scenario(hospitals):
         doctors = int(hospital.base_doctors)
         nurses = int(hospital.base_nurses)
         doctors = left.number_input(
-            "Doctors on shift", 1, max(20, doctors * 3), doctors, key=f"doctors_on_shift_{revision}"
+            "Doctors On Shift", 1, max(20, doctors * 3), doctors, key=f"doctors_on_shift_{revision}"
         )
         nurses = right.number_input(
-            "Nurses on shift", 1, max(40, nurses * 3), nurses, key=f"nurses_on_shift_{revision}"
+            "Nurses On Shift", 1, max(40, nurses * 3), nurses, key=f"nurses_on_shift_{revision}"
         )
         occupied = st.slider(
-            "Occupied beds", 0, beds, round(beds * 0.75), key=f"occupied_beds_{revision}"
+            "Occupied Beds", 0, beds, round(beds * 0.75), key=f"occupied_beds_{revision}"
         )
         left, right = st.columns(2)
-        queue = left.slider("Queue length", 0, 40, 8, key=f"queue_length_{revision}")
+        queue = left.slider("Queue Length", 0, 40, 8, key=f"queue_length_{revision}")
         arrivals = right.slider(
-            "Arrivals last hour", 0, 40, 5, key=f"patients_arrived_last_hour_{revision}"
+            "Arrivals Last Hour", 0, 40, 5, key=f"patients_arrived_last_hour_{revision}"
         )
         if day is None or arrival is None:
             st.info("Choose a date and arrival time to continue.")
@@ -117,7 +117,7 @@ def distribution(waits, estimate):
     position = estimate / end * 100
     return f"""
         <div class="histogram">
-        <div class="histHead">Wait distribution · {len(waits):,} visits<span>● Estimate</span></div>
+        <div class="histHead">Wait Distribution · {len(waits):,} Visits<span>● Estimate</span></div>
         <div class="distBars" role="img" aria-label="Simulated waits for this hospital in five-minute bins. Estimate {estimate:.1f} minutes.">
           {"".join(bars)}
           <i style="left:{position:.3f}%"></i>
@@ -139,10 +139,10 @@ def show_result(scenario, visits, models, report):
             + "\n".join(f"- {w}" for w in warnings)
         )
     with st.container(key="models"):
-        title("Compare models")
+        title("Compare Models")
         best = next(k for k, v in er.NAMES.items() if v == report["best_model"])
         selected = st.segmented_control(
-            "Prediction model",
+            "Prediction Model",
             list(models),
             required=True,
             default=best,
@@ -176,14 +176,14 @@ def show_result(scenario, visits, models, report):
         note = "The model output reached the zero-minute floor."
     result_slot.html(f"""
         <section class="result" aria-label="Prediction">
-          <div class="resultTop"><span class="eyebrow">Estimated wait</span><small>{er.NAMES[selected]}</small></div>
+          <div class="resultTop"><span class="eyebrow">Estimated Wait</span><small>{er.NAMES[selected]}</small></div>
           <div class="estimate" aria-live="polite">{value:.1f} <span>min</span></div>
           <div class="compare">{note}</div>
           {distribution(waits, value)}
           <div class="scenarioStats">
-            <div><span>Bed occupancy</span><b>{row.bed_occupancy_rate:.0%}</b></div>
-            <div><span>Open beds</span><b>{row.total_beds - row.occupied_beds}</b></div>
-            <div><span>Patients / staff</span><b>{row.patients_per_staff:.2f}</b></div>
+            <div><span>Bed Occupancy</span><b>{row.bed_occupancy_rate:.0%}</b></div>
+            <div><span>Open Beds</span><b>{row.total_beds - row.occupied_beds}</b></div>
+            <div><span>Patients / Staff</span><b>{row.patients_per_staff:.2f}</b></div>
           </div>
         </section>""")
     dt = pd.Timestamp(row.timestamp)
@@ -197,10 +197,10 @@ def show_result(scenario, visits, models, report):
 def visit_patterns(visits):
     waits = visits[er.TARGET_COL]
     stats = [
-        ("Simulated visits", f"{len(visits):,}"),
+        ("Simulated Visits", f"{len(visits):,}"),
         ("Hospitals", visits.hospital_id.nunique()),
-        ("Mean wait", f"{waits.mean():.1f} min"),
-        ("Median wait", f"{waits.median():.1f} min"),
+        ("Mean Wait", f"{waits.mean():.1f} min"),
+        ("Median Wait", f"{waits.median():.1f} min"),
     ]
     st.html(
         '<div class="summaryRow">'
@@ -212,8 +212,8 @@ def visit_patterns(visits):
     )
     left, right = st.columns(2)
     for col, key, heading, field in [
-        (left, "triageChart", "Average wait by triage level", "triage_level"),
-        (right, "bedChart", "Average wait by occupancy", "band"),
+        (left, "triageChart", "Average Wait By Triage Level", "triage_level"),
+        (right, "bedChart", "Average Wait By Occupancy", "band"),
     ]:
         with col, st.container(key=key):
             title(heading)
@@ -237,7 +237,7 @@ def visit_patterns(visits):
 
 def performance(report):
     with st.container(key="report"):
-        title("Holdout results")
+        title("Holdout Results")
         st.caption(
             f"{report['train_rows']:,} training visits · {report['test_rows']:,} test visits · "
             f"Random split with seed {report['random_state']}"
@@ -263,9 +263,9 @@ def performance(report):
     with st.container(key="figures"):
         left, right = st.columns(2)
         with left:
-            title("Observed vs. estimated")
+            title("Observed Vs. Estimated")
             choice = st.radio(
-                "Scatter plot model",
+                "Scatter Plot Model",
                 list(er.NAMES.values()),
                 horizontal=True,
                 label_visibility="collapsed",
@@ -273,7 +273,7 @@ def performance(report):
             suffix = "linear" if choice == er.NAMES["lr"] else "rf"
             st.image(str(er.PLOTS_DIR / f"actual_vs_predicted_{suffix}.png"), width="stretch")
         with right:
-            title("Random Forest feature importance")
+            title("Random Forest Feature Importance")
             st.caption("The eight largest contributions to splitting decisions across the trees.")
             st.image(str(er.PLOTS_DIR / "feature_importance_rf.png"), width="stretch")
     st.caption(
@@ -283,14 +283,14 @@ def performance(report):
 
 
 def main():
-    st.set_page_config(page_title="ER wait time simulator", page_icon="⏱", layout="wide")
+    st.set_page_config(page_title="ER Wait Time Simulator", page_icon="⏱", layout="wide")
     st.html(er.SCRIPT_DIR / "dashboard.css")
     icon = b64encode((er.SCRIPT_DIR / "pulse.svg").read_bytes()).decode("ascii")
     st.html(f"""
         <header class="mast">
         <img alt="" src="data:image/svg+xml;base64,{icon}">
-        <div><h1>ER wait time simulator</h1><p>Explore how staffing, capacity and demand affect simulated waits.</p></div>
-        <span class="simTag">Simulated data</span></header>""")
+        <div><h1>ER Wait Time Simulator</h1><p>Explore how staffing, capacity and demand affect simulated waits.</p></div>
+        <span class="simTag">Simulated Data</span></header>""")
     files = [er.VISITS_CSV, er.HOSPITALS_CSV]
     if not all(path.exists() for path in files):
         st.error("Restore er_wait_times.csv and hospitals_reference.csv in the project folder.")
@@ -318,7 +318,7 @@ def main():
     except (ValueError, OSError, EOFError) as exc:
         st.error(f"Unable to load the simulation. {exc}")
         st.stop()
-    simulator, insights, results = st.tabs(["Simulator", "Visit patterns", "Model performance"])
+    simulator, insights, results = st.tabs(["Simulator", "Visit Patterns", "Model Performance"])
     with simulator:
         left, right = st.columns([1, 1.12], gap="medium")
         with left:

@@ -1,11 +1,11 @@
-# ER wait time simulator
+# ER Wait Time Simulator
 
 A Streamlit dashboard for exploring how emergency department staffing, capacity and demand relate to simulated wait times. Change a scenario, compare two regression models, and see where the estimate falls among past simulated visits at the selected hospital.
 
 **Educational use only.** The estimates come from simulated records. Do not use them to make medical, triage or staffing decisions.
 
 
-## Run locally
+## Run Locally
 
 Use Python 3.14. Run these commands from the repository root in a macOS or Linux terminal.
 
@@ -21,13 +21,13 @@ On Windows, create the environment with `py -3.14 -m venv .venv` and activate it
 
 Open [localhost:8501](http://localhost:8501). Training generates the model bundles and metrics in `models/` and the evaluation figures in `plots/`. On subsequent launches, run only `python -m streamlit run app.py`. Retrain after changing the data, features or package versions. If Streamlit reports missing artifacts, run the training command and refresh the page.
 
-## Explore the dashboard
+## Explore The Dashboard
 
 - **Simulator** — Choose a hospital and arrival time, set triage, then change available staff, occupied beds, queue length or recent arrivals. Estimates refresh automatically. Select either model to move its marker on the hospital histogram. Reset restores that hospital’s defaults.
-- **Visit patterns** — Compare mean waits across triage and occupancy groups for all six hospitals. Exactly 50%, 70% and 85% belong to the higher band. The final band includes 100%.
-- **Model performance** — Review held-out scores, switch between observed-versus-estimated plots and inspect the forest’s feature importance. The importance chart describes how the model splits the data. It does not show causal effects.
+- **Visit Patterns** — Compare mean waits across triage and occupancy groups for all six hospitals. Exactly 50%, 70% and 85% belong to the higher band. The final band includes 100%.
+- **Model Performance** — Review held-out scores, switch between observed-versus-estimated plots and inspect the forest’s feature importance. The importance chart describes how the model splits the data. It does not show causal effects.
 
-## Data and evaluation
+## Data And Evaluation
 
 The training script uses two CSVs supplied with the project. `er_wait_times.csv` contains 20,000 simulated visits in 2025. `hospitals_reference.csv` defines six hospital profiles, including capacity and baseline staffing. The target is `wait_time_minutes`. The app uses no live patient feeds.
 
@@ -40,14 +40,14 @@ A reproducible random split (seed 42) assigns 16,000 visits to training and 4,00
 
 The simulator initially selects the lower-RMSE model. Linear Regression uses separate effects for hospital, triage level, hour, weekday and month. Random Forest uses 250 trees. Both use patients per staff member to describe workload, which stays defined at zero patient load.
 
-**Interpretation and limits**
+**Interpretation And Limits**
 
 - The default scenario produces about 84.4 minutes with Linear Regression and 88.2 with Random Forest. MAE describes average absolute error across the test set. It is not a confidence interval for one visit.
 - All reported metrics, plots and app results use the same prediction function. Negative estimates are floored at zero. When both occupied beds and queue length are zero, the simulator assigns zero queue time by assumption. That case falls outside the observed data.
 - Warnings identify values outside the selected hospital’s training ranges. A combination of individually familiar values can still be unusual. The estimate is an extrapolation when inputs exceed those ranges.
 - Both partitions contain visits from the same six simulated hospitals. These scores do not measure performance at new hospitals or on future real visits. The split was also used to compare model versions.
 
-## Tests and repository layout
+## Tests And Repository Layout
 
 After training, run the tests from the project root.
 

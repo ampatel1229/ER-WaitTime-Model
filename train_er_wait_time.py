@@ -282,10 +282,10 @@ def save_plots(y, predictions, importance):
         fig, ax = plt.subplots(figsize=(6.4, 5), layout="constrained")
         ax.scatter(y, values, s=10, alpha=0.25, color="#087d80", edgecolors="none")
         top = max(y.max(), values.max()) * 1.04
-        ax.plot([0, top], [0, top], "--", color="#d46330", label="Exact match")
+        ax.plot([0, top], [0, top], "--", color="#d46330", label="Exact Match")
         ax.set(
-            xlabel="Observed wait (min)",
-            ylabel="Estimated wait (min)",
+            xlabel="Observed Wait (min)",
+            ylabel="Estimated Wait (min)",
             xlim=(0, top),
             ylim=(0, top),
         )
@@ -295,12 +295,12 @@ def save_plots(y, predictions, importance):
         plt.close(fig)
     fig, ax = plt.subplots(figsize=(7.1, 5), layout="constrained")
     top_rows = importance[:8][::-1]
-    names = [x["feature"].split("__")[-1].replace("_", " ").capitalize() for x in top_rows]
+    names = [x["feature"].split("__")[-1].replace("_", " ").title() for x in top_rows]
     bars = ax.barh(names, [x["importance"] for x in top_rows], height=0.6, color="#087d80")
     ax.bar_label(bars, labels=[f"{x.get_width():.1%}" for x in bars], padding=5, fontsize=10)
     ax.set_xlim(0, max(x.get_width() for x in bars) * 1.18)
     ax.xaxis.set_major_formatter(PercentFormatter(1))
-    ax.set_xlabel("Share of total feature importance")
+    ax.set_xlabel("Share Of Total Feature Importance")
     fig.savefig(PLOTS_DIR / "feature_importance_rf.png", dpi=150)
     plt.close(fig)
 
