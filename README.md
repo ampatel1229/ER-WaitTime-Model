@@ -4,7 +4,6 @@ A Streamlit dashboard for exploring how emergency department staffing, capacity 
 
 **Educational use only.** The estimates come from simulated records. Do not use them to make medical, triage or staffing decisions.
 
-![The scenario simulator showing model estimates and the distribution of waits for one hospital](docs/dashboard.png)
 
 ## Run locally
 
