@@ -1,0 +1,33 @@
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.matplotlib-cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.DS_Store
+.vscode/
+.idea/
+*.log
+*.bak
+*.tmp
+# Secrets and local configuration
+.env
+.env.*
+.streamlit/*
+!.streamlit/config.toml
+*.pem
+*.key
+# Generated artifacts
+models/
+plots/
+*.joblib
+*.pkl
+# Only the two simulated input files belong in the project
+*.csv
+!/er_wait_times.csv
+!/hospitals_reference.csv
+ER Wait Time Data Overview.txt
